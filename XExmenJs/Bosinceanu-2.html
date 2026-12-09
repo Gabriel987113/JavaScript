@@ -1,0 +1,54 @@
+<!DOCTYPE HTML>
+<HTML>
+<HEAD>
+<TITLE>PRIMER EJERCICIO</TITLE>
+</HEAD>
+<BODY>
+<FORM name="humano">
+<center><p>Se trata de diseñar un pequeño formulario que detecte</p>
+<p>en el lado del cliente la presencia o no de una máquina</p>
+<input type="text" name="referencia" align="center" style="font-size:100%;text-align:center;font-family:fantasy;">
+<h3 align="center">Introduzca en la siguiente caja los caracteres de la caja superior</h3>
+<input type="text" name="cliente" style="font-size:100%;text-align:center;" autofocus onchange="comprobar()"><br><br>
+</center>
+</form>
+
+
+ <script>
+    function generar() {
+        let cadena = "";
+
+        while (cadena.length < 8) {
+            let numero = Math.floor(Math.random() * (122 - 65 + 1)) + 65;
+
+            if (numero < 91 || numero > 96) {
+                cadena += String.fromCharCode(numero);
+            }
+        }
+
+        document.getElementsByTagName("input")[0].value = cadena;
+    }
+
+    function comprobar() {
+        let referencia = document.getElementsByTagName("input")[0].value;
+        let cliente = document.getElementsByTagName("input")[1].value;
+
+        if(cliente.trim() == ""){
+            alert("No debes dejar el campo vacio");
+            return;
+        }
+        if (referencia == cliente) {
+            alert("Bienvendio/a de nuevo");
+            document.getElementsByTagName("input")[1].value = "";
+        } else {
+            alert("ERROR. Respuesta incorrecta");
+            document.getElementsByTagName("input")[1].value = "";
+        }
+    }
+    
+    generar();
+</script>
+
+
+</body>
+</html>

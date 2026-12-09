@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        body {
+            margin-left: 30px;
+            font-family: sans-serif;
+        }
+
+        h4 {
+            margin: 0;
+        }
+
+        div {
+            float: left;
+        }
+
+        .estiloForm,
+        #encuadraImagen,
+        #datos {
+            background-color: #f3f3f3;
+            border: solid 2px black;
+            margin-left: 10px;
+            width: 300px;
+        }
+
+        .estiloForm {
+            width: 330px;
+            padding: 10px;
+        }
+
+        #datos {
+            margin-top: 20px;
+            height: 226px;
+            padding: 10px;
+        }
+
+        #encuadraImagen {
+            width: 100px;
+            height: 100px;
+            text-align: center;
+        }
+
+        .estiloForm label {
+            display: block;
+            width: 120px;
+            float: left;
+            text-align: right;
+            margin-bottom: 35px;
+            padding-right: 20px;
+        }
+
+        br {
+            clear: left;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            margin: 25px 5px 10px 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Controlando Elementos</h2>
+    <h3>Examen JavaScript</h3>
+    <div class="estiloForm">
+        <form name="formularioContacto">
+            <label>Tratamiento</label>
+            <input type="radio" name="tratamiento" value="Sr." />Sr.
+            <input type="radio" name="tratamiento" value="Sra." />Sra.<br />
+            <label>Nombre</label><input id="nombre" name="nombre" type="text" /><br />
+            <label>Apellidos</label><input id="apellidos" name="apellidos" type="text" /><br />
+            <label>Direccion</label><input id="direccion1" name="direccion1" type="text" /><br />
+            <label>Ciudad</label>
+            <select>
+                <option value="">Elija opcion</option>
+                <option value="Madrid">Madrid (ES)</option>
+                <option value="Berlin">Berlin (D)</option>
+                <option value="Paris">Paris (F)</option>
+            </select><br />
+            <label>Preferencias</label><input name="Libros" id='libros' type="checkbox" value='Libros' />Libros
+            <input name="Peliculas" id='peliculas' type="checkbox" value='Peliculas' />Peliculas
+            <input type="button" onclick="enviar()" value="Enviar" />
+            <input type="reset" value="Cancelar" />
+    </div>
+    <div style="float:left;">
+        <div id="encuadraImagen">
+            <img id='rostro' src='' alt="?">
+        </div><br />
+        <div id="datos" style="float:left;">
+            <h4> Datos introducidos: </h4>
+            <textarea id='datosfinales' cols='35' rows='12'></textarea>
+        </div>
+        </form>
+    </div>
+
+    <script>
+
+        function enviar() {
+
+            let tratamientos = document.getElementsByName("tratamiento");
+            let nombre = document.getElementById("nombre").value;
+            let apellidos = document.getElementById("apellidos").value;
+            let direccion = document.getElementById("direccion1").value;
+
+            let ciudad = document.getElementsByTagName("select")[0].value;
+
+            let libros = document.getElementsByName("Libros")[0].checked;
+            let peliculas = document.getElementById("peliculas").checked;
+
+            // COGER EL TRATAMIENTO
+            let tratamiento = "";
+
+            for (let i = 0; i < tratamientos.length; i++) {
+                if (tratamientos[i].checked) {
+                    tratamiento = tratamientos[i].value;
+
+                    if (tratamiento == "Sr.") {
+                        document.getElementById("rostro").src = "sr.jpg";
+                    } else {
+                        document.getElementById("rostro").src = "sra.jpg";
+                    }
+                }
+            }
+
+            // CREAR OBJETO PERSONA
+            let persona = new Persona(tratamiento, nombre, apellidos, direccion, ciudad, libros, peliculas);
+
+            // MOSTRAR DATOS
+            let resultado = "";
+
+            resultado += "Tratamiento:\t" + persona.tratamiento + "\n";
+            resultado += "Nombre:\t\t" + persona.nombre + "\n";
+            resultado += "Apellidos:\t" + persona.apellidos + "\n";
+            resultado += "Direccion:\t" + persona.direccion + "\n";
+            resultado += "Ciudad:\t\t" + persona.ciudad + "\n";
+
+            resultado += "Preferencias: ";
+
+            if (persona.libros) {
+                resultado += "Libros, ";
+            }
+
+            if (persona.peliculas) {
+                resultado += "Peliculas";
+            }
+
+            document.getElementById("datosfinales").value = resultado;
+        }
+
+
+
+
+
+
+
+
+
+        class Persona {
+
+            constructor(tratamiento, nombre, apellidos, direccion, ciudad, libros, peliculas) {
+                this.tratamiento = tratamiento;
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.direccion = direccion;
+                this.ciudad = ciudad;
+                this.libros = libros;
+                this.peliculas = peliculas;
+
+            }
+
+
+
+        }
+    </script>
+</body>
+
+</html>
